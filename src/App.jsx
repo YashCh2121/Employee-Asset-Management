@@ -5,7 +5,7 @@ import './App.css'
 import { AuthProvider } from './Context/AuthContext'
 import ProtectedRoute from './Components/Auth/ProtectedRoute/ProtectedRoute'
 import Signup from './Components/Auth/Signup/SignUp'
-import Login from './Components/Auth/Login/LogIn'
+import Login from './Components/Auth/LogIn/LogIn'
 
 import Navbar from './Components/Navbar/Navbar'
 import Sidebar from './Components/Sidebar/Sidebar'
