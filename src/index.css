@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* ---------- Palette ---------- */
+@theme {
+  --color-canvas: #F8FAFC;       /* Cool White  */
+  --color-ink: #0F172A;          /* Slate Dark  */
+  --color-brand: #4F46E5;        /* Indigo      */
+  --color-brand-dark: #4338CA;
+  --color-accent: #10B981;       /* Emerald     */
+  --color-accent-dark: #059669;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* ---------- Shared components ---------- */
+@layer components {
+
+  /* Buttons: use  btn + one variant (+ btn-sm for table rows) */
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-sm      { @apply px-3 py-1.5 text-xs; }
+  .btn-primary { @apply bg-brand text-white hover:bg-brand-dark; }
+  .btn-success { @apply bg-accent text-white hover:bg-accent-dark; }
+  .btn-secondary { @apply border border-slate-300 bg-white text-ink hover:bg-slate-50; }
+  .btn-edit    { @apply bg-indigo-50 text-brand hover:bg-indigo-100; }
+  .btn-danger  { @apply bg-red-50 text-red-600 hover:bg-red-100; }
+
+  /* Surfaces */
+  .card { @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6; }
+
+  /* Forms */
+  .label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink outline-none transition
+           placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+
+  /* Tables */
+  .table-wrap { @apply w-full overflow-x-auto rounded-xl border border-slate-200; }
+  .data-table { @apply w-full min-w-[640px] text-left text-sm; }
+  .data-table th {
+    @apply whitespace-nowrap bg-slate-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .data-table td { @apply whitespace-nowrap border-t border-slate-100 px-4 py-3 text-slate-700; }
+  .data-table tbody tr:hover { @apply bg-slate-50/70; }
+
+  /* Status badges */
+  .badge        { @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold; }
+  .badge-green  { @apply bg-emerald-50 text-emerald-700; }
+  .badge-indigo { @apply bg-indigo-50 text-indigo-700; }
+  .badge-amber  { @apply bg-amber-50 text-amber-700; }
+  .badge-red    { @apply bg-red-50 text-red-700; }
+  .badge-slate  { @apply bg-slate-100 text-slate-700; }
+
+  /* Alert / message strip */
+  .alert-success { @apply rounded-lg bg-emerald-50 p-3 text-sm text-emerald-700; }
+  .alert-error   { @apply rounded-lg bg-red-50 p-3 text-sm text-red-700; }
+}
